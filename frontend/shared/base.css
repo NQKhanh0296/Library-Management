@@ -1,0 +1,371 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+}
+
+/* HEADER - Đã được làm gọn lại */
+.header {
+    background: #003366;
+    color: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1); /* Thu nhỏ shadow để tạo cảm giác thanh thoát */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    padding: 6px 24px; /* GIẢM: Từ 10px xuống 6px để thu hẹp chiều cao */
+}
+
+.left {
+    margin-right: auto;
+    display: flex;       /* THÊM: Căn giữa logo và chữ theo hàng dọc */
+    align-items: center;
+    gap: 12px;           /* THÊM: Tạo khoảng cách giữa logo và chữ */
+}
+
+.logo-box img {
+    width: 45px;         /* GIẢM: Từ 60px xuống 45px để ko làm đẩy chiều cao header */
+    height: auto;
+    border-radius: 6px;
+}
+
+.text {
+    text-align: left;
+}
+.text span {
+    display: block;
+}
+.text .sub-title {
+    margin-left: 0;
+}
+
+.brand {
+    line-height: 1.1;
+}
+
+.title-en {
+    position: relative;
+    display: inline-block;
+    letter-spacing: 1.5px;
+    font-size: 15px;      /* GIẢM: Từ 18px xuống 15px */
+    font-weight: 700;
+    text-align: left;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+}
+
+.title-en::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.5);
+}
+
+.sub-title {
+    font-size: 13px;      /* GIẢM: Từ 16px xuống 13px */
+    letter-spacing: 0.5px;
+    text-align: left;
+    line-height: 1.2;
+    margin-top: 1px;      /* SỬA: Điều chỉnh lại khoảng cách dòng */
+    display: block;
+    padding: 0;
+    opacity: 0.9;
+}
+
+.right {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;             /* GIẢM: Thu hẹp khoảng cách các nút */
+    align-items: center;
+}
+
+.right a {
+    padding: 6px 12px;    /* GIẢM: Từ 8px 16px xuống 6px 12px giúp nút gọn hơn */
+    text-decoration: none;
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 13px;      /* THÊM: Thu nhỏ chữ của nút một chút */
+    transition: 0.3s;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.2;
+}
+
+.user-name {
+    font-weight: bold;
+    font-size: 13px;      /* GIẢM: Từ 14px xuống 13px */
+    color: white;
+}
+
+.user-role {
+    font-size: 11px;      /* GIẢM: Từ 12px xuống 11px */
+    color: #ddd;
+}
+
+.logout {
+    background: #e74c3c;
+    padding: 5px 12px;    /* GIẢM: Để đồng bộ với các nút khác */
+    font-size: 12px;      /* GIẢM: Từ 13px xuống 12px */
+    border-radius: 4px;
+}
+
+.logout:hover {
+    background: #c0392b;
+}
+
+.login {
+    background: #3498db;
+}
+
+.login:hover {
+    background: #2980b9;
+}
+
+.register {
+    background: #2ecc71;
+}
+
+.register:hover {
+    background: #27ae60;
+}
+
+/* MENU - Sửa lại phần Sticky để không bị hở */
+.menu {
+    background: #f1c40f;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 59px;            /* SỬA: Thay vì 82px, đổi thành 59px để khít với Header mới */
+    z-index: 99;
+}
+
+.menu a {
+    padding: 10px 16px;   /* GIẢM: Từ 12px xuống 10px để menu mảnh hơn */
+    text-decoration: none;
+    color: #222;
+    font-weight: 700;
+    font-size: 13px;      /* GIẢM: Từ 14px xuống 13px */
+    letter-spacing: 0.3px;
+    transition: 0.2s;
+}
+
+.menu a:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+.dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.dropdown-btn {
+    padding: 10px 16px;   /* GIẢM: Từ 12px xuống 10px cho bằng các nút menu */
+    text-decoration: none;
+    color: #222;
+    font-weight: 700;
+    font-size: 13px;      /* GIẢM: Từ 14px xuống 13px */
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.12);
+    z-index: 999;
+    border-radius: 4px;
+}
+
+.dropdown-content a {
+    color: #222 !important;
+    padding: 10px 16px !important;
+    display: block !important;
+    font-weight: normal;
+    font-size: 13px;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background-color: #f6f6f6;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* --- CÁC PHẦN LAYOUT, SIDEBAR, FOOTER BÊN DƯỚI GIỮ NGUYÊN HOÀN TOÀN --- */
+.container {
+    width: 1200px;
+    margin: 20px auto;
+    display: flex;
+    gap: 20px;
+}
+
+.main {
+    flex: 3;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.banner img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.title {
+    color: #003366;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 20px;
+    border-left: 4px solid #f1c40f;
+    padding-left: 10px;
+}
+
+.news {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.news img {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.news h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: #222;
+}
+
+.news p {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #777;
+}
+
+.desc {
+    color: #555 !important;
+}
+
+.books {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.books img {
+    width: 110px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: #f5f5f5;
+}
+
+.sidebar {
+    flex: 1;
+}
+
+.box {
+    background: #ffffff;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.box h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #003366;
+    border-bottom: 2px solid #f1c40f;
+    padding-bottom: 6px;
+}
+
+.box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.box li {
+    padding: 8px 6px;
+    border-bottom: 1px dashed #e5e7eb;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.box li:hover {
+    color: #003366;
+    background: #f6f6f6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.grid img {
+    width: 100%;
+    height: 50px;
+    object-fit: contain;
+    background: #f5f5f5;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+footer {
+    background: #003366;
+    color: #ddd;
+    text-align: center;
+    padding: 24px;
+    margin-top: 20px;
+}
+
+footer h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+footer p {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+iframe {
+    width: 100%;
+    height: 250px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 10px;
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUST Library - Quản lý Độc giả</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .header-box {
+            background-color: #f1c40f;
+            color: #000;
+            padding: 18px 20px;
+            font-weight: bold;
+            font-size: 22px;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .action-bar {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn {
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            transition: background 0.2s;
+        }
+        .btn-add { background-color: #2ecc71; }
+        .btn-add:hover { background-color: #27ae60; }
+        .btn-edit { background-color: #3498db; padding: 6px 12px; font-size: 12px; margin-right: 5px; }
+        .btn-edit:hover { background-color: #2980b9; }
+        .btn-delete { background-color: #e74c3c; padding: 6px 12px; font-size: 12px; }
+        .btn-delete:hover { background-color: #c0392b; }
+        
+        /* Bảng danh sách độc giả */
+        .table-container {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+        .member-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .member-table th, .member-table td {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        .member-table th {
+            background-color: #003366;
+            color: white;
+        }
+        .member-table tr:nth-child(even) { background-color: #f8fafc; }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white;
+            padding: 24px 32px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .modal h2 { margin-top: 0; color: #003366; border-bottom: 2px solid #f1c40f; padding-bottom: 8px; }
+        .modal-info { margin: 16px 0; line-height: 2; font-size: 15px; }
+        .modal-info strong { color: #003366; display: inline-block; width: 160px; }
+        .modal-close-btn {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .modal-close-btn:hover { background: #002244; }
+
+        /* Link tên độc giả */
+        .member-name-link {
+            color: #3498db;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        .member-name-link:hover { color: #2980b9; }
+
+        /* Trạng thái thẻ */
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .status-active { background-color: #def7ec; color: #03543f; }
+        .status-locked { background-color: #fde8e8; color: #9b1c1c; }
+    </style>
+</head>
+<body>
+
+    <div class="header-box">THÀNH VIÊN</div>
+
+    <div class="action-bar">
+        <button class="btn btn-add" id="btn-add-member" onclick="addMemberClick()">+ Thêm độc giả mới</button>
+        <span id="welcome-role" style="font-weight: bold; color: #4a5568;"></span>
+    </div>
+
+    <div class="table-container">
+        <table class="member-table">
+            <thead>
+                <tr>
+                    <th>Mã Độc Giả (PK)</th>
+                    <th>Họ và Tên</th>
+                    <th>Giới Tính</th>
+                    <th>Email</th>
+                    <th>Số Điện Thoại</th>
+                    <th>Ngày Cấp Thẻ</th>
+                    <th>Ngày Hết Hạn</th>
+                    <th>Tổng Nợ</th>
+                    <th>Trạng Thái</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="member-table-body">
+                <!-- Rows will be populated dynamically from /api/members -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Table Nhân viên -->
+    <div class="table-container" style="margin-top: 30px;">
+        <div class="action-bar">
+            <button class="btn btn-add" id="btn-add-nhanvien" onclick="addNhanvienClick()">+ Thêm nhân viên mới</button>
+        </div>
+        <table class="member-table">
+            <thead>
+                <tr>
+                    <th>Mã Nhân Viên (PK)</th>
+                    <th>Họ và Tên</th>
+                    <th>Email</th>
+                    <th>Chức vụ</th>
+                </tr>
+            </thead>
+            <tbody id="nhanvien-table-body">
+                <!-- Rows will be populated dynamically from /api/nhanvien -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal thông tin độc giả / nhân viên -->
+    <div class="modal-overlay" id="member-modal">
+        <div class="modal">
+            <h2 id="modal-title">Thông tin Độc Giả</h2>
+            <form id="member-form" onsubmit="return false;">
+                <div class="modal-info">
+                    <div id="ma-row">
+                        <strong>Mã:</strong> <span id="modal-ma"></span><br>
+                    </div>
+                    <div id="ho-ten-row">
+                        <strong>Họ và Tên:</strong> <input id="modal-ho-ten" type="text" placeholder="Họ và Tên"><br>
+                    </div>
+                    <div id="gioi-tinh-row">
+                        <strong>Giới Tính:</strong> <input id="modal-gioi-tinh" type="text" placeholder="Giới Tính"><br>
+                    </div>
+                    <div id="email-row">
+                        <strong>Email:</strong> <input id="modal-email" type="email" placeholder="Email"><br>
+                    </div>
+                    <div id="sdt-row">
+                        <strong>Số Điện Thoại:</strong> <input id="modal-sdt" type="text" placeholder="Số Điện Thoại"><br>
+                    </div>
+                    <div id="ngay-cap-the-row">
+                        <strong>Ngày Cấp Thẻ:</strong> <input id="modal-ngay-cap-the" type="date"><br>
+                    </div>
+                    <div id="ngay-het-han-row">
+                        <strong>Ngày Hết Hạn:</strong> <input id="modal-ngay-het-han" type="date"><br>
+                    </div>
+                    <div id="tong-no-row">
+                        <strong>Tổng Nợ:</strong> <span id="modal-tong-no">0</span><br>
+                    </div>
+                    <div id="trang-thai-row">
+                        <strong>Trạng Thái Thẻ:</strong>
+                        <select id="modal-trang-thai">
+                            <option value="Hoat Dong">Hoạt động</option>
+                            <option value="HetHan">Hết hạn</option>
+                            <option value="Bi khoa">Khóa</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="btn-save-member" type="button" onclick="saveMember()">Lưu</button>
+                <button class="modal-close-btn" type="button" onclick="closeMemberModal()">Đóng</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal thông tin nhân viên -->
+    <div class="modal-overlay" id="nhanvien-modal">
+        <div class="modal">
+            <h2 id="nhanvien-modal-title">Thông tin Nhân Viên</h2>
+            <form id="nhanvien-form" onsubmit="return false;">
+                <div class="modal-info">
+                    <div id="nhanvien-ma-row">
+                        <strong>Mã:</strong> <span id="modal-nhanvien-ma"></span><br>
+                    </div>
+                    <div id="nhanvien-ho-ten-row">
+                        <strong>Họ và Tên:</strong> <input id="modal-nhanvien-ho-ten" type="text" placeholder="Họ và Tên"><br>
+                    </div>
+                    <div id="nhanvien-email-row">
+                        <strong>Email:</strong> <input id="modal-nhanvien-email" type="email" placeholder="Email"><br>
+                    </div>
+                    <div id="nhanvien-chuc-vu-row">
+                        <strong>Chức vụ:</strong>
+                        <select id="modal-nhanvien-chuc-vu">
+                            <option value="NhanVien">Nhân viên</option>
+                            <option value="QuanLy">Quản lý</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="btn-save-nhanvien" type="button" onclick="saveNhanvien()">Lưu</button>
+                <button class="modal-close-btn" type="button" onclick="closeNhanvienModal()">Đóng</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../shared/api.js"></script>
+    <script src="members.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>HUST Library</title>
+    <link rel="stylesheet" href="shared/base.css">
+</head>
+
+<script>
+    function isLoggedIn() {
+        return Boolean(localStorage.getItem('authUser') && localStorage.getItem('authRole'));
+    }
+
+    function showLoginRequired() {
+        document.getElementById('main-iframe').style.display = 'none';
+        document.getElementById('main-iframe').src = '';
+        document.getElementById('home-content-wrapper').style.display = 'none';
+
+        let notice = document.getElementById('login-required-notice');
+
+        if (!notice) {
+            notice = document.createElement('div');
+            notice.id = 'login-required-notice';
+            notice.style.background = '#fff';
+            notice.style.border = '1px solid #e5e7eb';
+            notice.style.borderRadius = '6px';
+            notice.style.padding = '24px';
+            notice.style.textAlign = 'center';
+            notice.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.08)';
+            notice.innerHTML = `
+                <h2>Vui lòng đăng nhập</h2>
+                <p>Bạn cần đăng nhập để xem sách và thống kê thư viện.</p>
+                <a href="auth/login.html" class="login">Đăng nhập</a>
+            `;
+
+            document.querySelector('.main').insertBefore(
+                notice,
+                document.getElementById('main-iframe')
+            );
+        }
+
+        notice.style.display = 'block';
+    }
+
+    function clickMenuPage(url) {
+        if ((url === 'books/books.html' || url === 'reports/reports.html') && !isLoggedIn()) {
+            showLoginRequired();
+            return;
+        }
+
+        const notice = document.getElementById('login-required-notice');
+        if (notice) {
+            notice.style.display = 'none';
+        }
+
+        document.getElementById('home-content-wrapper').style.display = 'none';
+        
+        const iframe = document.getElementById('main-iframe');
+        iframe.src = url;
+        iframe.style.display = 'block';
+    }
+
+    function clickMenuHome() {
+        document.getElementById('main-iframe').style.display = 'none';
+        document.getElementById('main-iframe').src = ''; 
+        const notice = document.getElementById('login-required-notice');
+        if (notice) {
+            notice.style.display = 'none';
+        }
+      
+        document.getElementById('home-content-wrapper').style.display = 'block';
+    }
+
+    function renderHeader() {
+        const authUser = localStorage.getItem('authUser');
+        const authRole = localStorage.getItem('authRole');
+        const rightDiv = document.querySelector('.header .right');
+
+        if (authUser && authRole) {
+            const user = JSON.parse(authUser);
+            let displayName = '';
+            let roleLabel = '';
+
+            if (authRole === 'reader') {
+                displayName = user.HoTen || user.hoTen || 'Độc giả';
+                roleLabel = 'Độc giả';
+            } else {
+                displayName = user.HoTen || user.hoTen || 'Nhân viên';
+                roleLabel = user.ChucVu || 'Nhân viên';
+            }
+
+            rightDiv.innerHTML = `
+                <div class="user-info">
+                    <span class="user-name">${displayName}</span>
+                    <span class="user-role">${roleLabel}</span>
+                </div>
+                <a href="#" onclick="handleLogout()" class="logout">Đăng xuất</a>
+            `;
+        } else {
+            rightDiv.innerHTML = `
+                <a href="auth/login.html" class="login">Đăng nhập</a>
+                <a href="auth/register.html" class="register">Đăng ký</a>
+            `;
+        }
+    }
+
+    function handleLogout() {
+        localStorage.removeItem('authUser');
+        localStorage.removeItem('authRole');
+        renderHeader();
+        clickMenuHome();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderHeader);
+</script>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
+        <div class="left">
+            <div class="text">
+                <div class="brand">
+                    <span class="title-en">VIETNAM LIBRARY</span>
+                    <span class="sub-title">THƯ VIỆN VIỆT NAM</span>
+                </div>
+            </div>
+        </div>
+    <div class="right">
+        <!-- Dynamic content rendered by renderHeader() -->
+    </div>
+</div>
+</header>
+
+<!-- MENU -->
+<nav class="menu">
+    <a href="#" onclick="clickMenuHome()">TRANG CHỦ</a>
+    <a href="#" onclick="clickMenuPage('books/books.html')">SÁCH</a>
+    <a href="#" onclick="clickMenuPage('members/members.html')">THÀNH VIÊN</a>
+<div class="dropdown">
+        <a href="#" class="dropdown-btn">MƯỢN/TRẢ ▾</a>
+        <div class="dropdown-content">
+            <a href="#" onclick="clickMenuPage('borrowing/borrowing.html')">Mượn sách</a>
+            <a href="#" onclick="clickMenuPage('returns/returns.html')">Trả sách</a>
+        </div>
+    </div>
+    <a href="#" onclick="clickMenuPage('notifications/notifications.html')">THÔNG BÁO</a>
+    <a href="#" onclick="clickMenuPage('violations/violations.html')">VI PHẠM</a>
+    <a href="#" onclick="clickMenuPage('reports/reports.html')">THỐNG KÊ</a>
+</nav>
+    
+<!-- CONTENT -->
+<div class="container">
+
+    <div class="main">
+        
+        <div id="home-content-wrapper">
+            <div class="banner">
+                <img src="banner.jpg" alt="">
+            </div>
+
+            <h2 class="title">Tin tức</h2>
+
+            <div class="news">
+                <img src="news1.jpg">
+                <div>
+                    <h4>Xu hướng nghiên cứu toàn cầu...</h4>
+                    <p>23/05/2026</p>
+                    <p class="desc">Theo số liệu thống kê...</p>
+                </div>
+            </div>
+
+            <div class="news">
+                <img src="news2.jpg">
+                <div>
+                    <h4>Thông báo chương trình...</h4>
+                    <p>20/05/2026</p>
+                </div>
+            </div>
+
+            <h2 class="title">Điểm sách</h2>
+            <div class="books">
+                <img src="b1.jpg">
+                <img src="b2.jpg">
+                <img src="b3.jpg">
+                <img src="b4.jpg">
+                <img src="b5.jpg">
+            </div>
+
+            <h2 class="title">Bản đồ</h2>
+            <iframe src="https://www.google.com/maps?q=HUST&output=embed"></iframe>
+        </div>
+
+        <iframe id="main-iframe" src="" style="width: 100%; min-height: 700px; border: none; display: none;"></iframe>
+
+    </div>
+
+    <div class="sidebar">
+
+        <div class="box">
+            <h3>Chỉ dẫn</h3>
+            <ul>
+                <li>Giờ mở cửa</li>
+                <li>Quy định nộp luận văn</li>
+                <li>Video hướng dẫn</li>
+                <li>Nội quy thư viện</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <h3>Tài nguyên điện tử</h3>
+            <div class="grid">
+                <img src="logo1.jpg">
+                <img src="logo2.jpg">
+                <img src="logo3.jpg">
+                <img src="logo4.jpg">
+                <img src="logo5.jpg">
+                <img src="logo6.jpg">
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>Thống kê</h3>
+            <p>Visits today: 151</p>
+            <p>Total: 757086</p>
+        </div>
+
+    </div>
+
+</div>
+<!-- FOOTER -->
+<footer>
+    <h2>VNLB</h2>
+    <p>THƯ VIỆN VIỆT NAM</p>
+</footer>
+
+</body>
+</html>
